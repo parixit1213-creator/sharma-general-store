@@ -20,6 +20,7 @@ A mobile-first grocery storefront with local cart persistence, WhatsApp order re
 - Cart saved in browser localStorage.
 - WhatsApp order message builder; opens WhatsApp only after the customer clicks the WhatsApp button.
 - Online order submission writes to Supabase `orders`; confirmation appears only after Supabase returns a saved order ID.
+- Customer order history automatically refreshes saved order statuses every 30 seconds through a restricted Supabase RPC that requires both the order UUID and matching phone number. No public read access to the orders table is granted.
 - Admin sign-in through Supabase Auth; products and orders are managed under RLS policies.
 - Pickup-only checkout. No delivery option and no payment gateway.
 - Owner-editable contact details in `config.js`.
@@ -54,3 +55,8 @@ Then open `http://localhost:8000`.
 - Configure Supabase URL/key; submit a test online order and confirm it appears in Supabase.
 - Sign in at `/admin.html` with the admin user; verify product edits and order status changes.
 - Test on a phone-sized viewport.
+
+
+### Enable automatic customer order-status updates on an existing Supabase project
+
+If the database was already initialized before this feature was added, run `supabase/order-status-lookup.sql` once in Supabase Dashboard → SQL Editor. New installations get the same function automatically from the updated `supabase/schema.sql`. After that one-time database setup, the customer site checks saved orders every 30 seconds and reflects all admin status changes automatically. Customer order history remains stored in the same browser/device where the order was placed.
