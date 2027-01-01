@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -18,7 +20,7 @@
     <span><strong>SHARMA</strong><small>GENERAL STORE</small></span>
   </a>
   <nav class="desktop-nav" aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#order-history">Order history</a><a href="#contact">Contact</a>
   </nav>
   <div class="header-actions">
     <button class="icon-btn" id="search-focus" aria-label="Search products">⌕</button>
@@ -26,7 +28,7 @@
     <button class="menu-btn" id="menu-toggle" aria-label="Open menu">☰</button>
   </div>
 </header>
-<nav class="mobile-nav hidden" id="mobile-nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="mobile-nav hidden" id="mobile-nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#categories">Categories</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#order-history">Order history</a><a href="#contact">Contact</a></nav>
 <main>
 <section class="hero" id="home">
   <div class="hero-copy">
@@ -48,6 +50,7 @@
   <div class="shop-toolbar"><label class="search-box"><span>⌕</span><input id="search-input" placeholder="Search rice, biscuits, soap..." autocomplete="off"></label><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select><select id="sort-filter" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name A–Z</option></select></div>
   <div class="product-grid" id="product-grid"><div class="loading">Loading store products…</div></div>
 </section>
+<section class="section" id="order-history"><div class="section-heading"><div><span class="eyebrow">YOUR RECENT ACTIVITY</span><h2>Order history</h2><p class="muted">Orders saved on this device/browser.</p></div></div><div id="order-history-list" class="order-history-list"></div></section>
 <section class="offer-banner" id="offers"><div><span class="eyebrow light">A LITTLE EXTRA VALUE</span><h2>Good choices.<br>Everyday prices.</h2><p>Explore our latest in-store offers and seasonal picks.</p><a class="btn btn-light" href="#shop">Shop offers ↗</a></div><div class="offer-stamp"><span>SHOP</span><strong>LOCAL</strong><span>FEEL GOOD ✦</span></div></section>
 <section class="section benefits" id="about"><div class="section-heading"><div><span class="eyebrow">WHY SHOP WITH US</span><h2>Your local store, made simpler.</h2></div></div><div class="benefit-grid"><article><span>♡</span><h3>Neighbourhood convenience</h3><p>Everyday products in one familiar place.</p></article><article><span>⌁</span><h3>Simple ordering</h3><p>Build your cart and send your order in a few easy steps.</p></article><article><span>⌂</span><h3>Pickup from store</h3><p>Choose a preferred collection time. No home delivery is offered.</p></article></div></section>
 <section class="contact-band" id="contact"><div><span class="eyebrow">COME SAY HELLO</span><h2>We’re your neighbourhood store.</h2><p id="store-address">Store address will be updated soon.</p><p id="store-hours">Opening hours: To be announced</p></div><div class="contact-actions"><a class="btn btn-primary" id="map-link" href="#contact">Store location <span>↗</span></a><a class="btn btn-outline" id="contact-phone" href="#contact">Contact details soon</a></div></section>
