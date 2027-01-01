@@ -81,3 +81,29 @@ values
 ('Vim Dishwash Bar','Powerful dish cleaning bar.',25,30,'Household Cleaning',24,true),
 ('Fresh Apples 1kg','Seasonal fruit. Sample listing.',140,160,'Fruits & Vegetables',10,true)
 on conflict do nothing;
+
+
+-- Customer order status lookup: reveals only status for an order when
+-- the order UUID and its registered phone number both match.
+create or replace function public.get_customer_order_status(
+  p_order_id uuid,
+  p_phone text
+)
+returns table (
+  id uuid,
+  status text,
+  created_at timestamptz
+)
+language sql
+security definer
+set search_path = public
+as $$
+  select o.id, o.status::text, o.created_at
+  from public.orders as o
+  where o.id = p_order_id
+    and o.phone = p_phone
+  limit 1;
+$$;
+
+revoke all on function public.get_customer_order_status(uuid, text) from public;
+grant execute on function public.get_customer_order_status(uuid, text) to anon, authenticated;
